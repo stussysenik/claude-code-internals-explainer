@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Claude Code runs one turn — the agent loop as a machine</title>
+  <meta name="description" content="An interactive isometric figure that explains Claude Code's agent loop: full context on every call, stop_reason routing, permission gating, tool results, and auto-compact.">
+  <meta property="og:title" content="How Claude Code runs one turn — the agent loop as a machine">
+  <meta property="og:description" content="One interactive figure: a carriage laps a racetrack, and every lap is one turn of the agent loop.">
+  <meta property="og:image" content="/shots/agent-loop-dark.png">
+  <meta name="theme-color" content="#101014">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%237ed49a'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="nav">
+    <a class="home" href="/">Claude Code internals</a>
+    <a href="/loop/">The agent loop</a>
+    <span class="tag">explainers</span>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>How Claude Code runs one turn, drawn as a working machine</h1>
+      <p>A carriage laps a closed racetrack. Every lap is one turn of the agent loop — the prompt desk, a loading dock that clamps the full context, the model cabinet, a tool bench, a result printer — and a permission gate that stops the show when an edit needs your say-so.</p>
+    </section>
+    <div id="figures">
+      <noscript>
+        <ul>
+          <li><a href="/loop/">How Claude Code runs one turn</a></li>
+          <li><a href="/figures/agent-loop.html">Agent loop artifact (standalone)</a></li>
+          <li><a href="/figures/agent-loop-light.html">Agent loop artifact, paper theme (standalone)</a></li>
+        </ul>
+      </noscript>
+    </div>
+  </main>
+  <script type="module" src="/src/index-main.tsx"></script>
+</body>
+</html>

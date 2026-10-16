@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Claude Code runs one turn — the agent loop as a machine</title>
+  <meta name="description" content="A carriage laps a racetrack: the dock clamps the same full context before every call, stop_reason picks a tool or an answer, gated tools drop a bar until you allow them, and results print onto a growing transcript spool before auto-compact cuts it.">
+  <meta property="og:title" content="How Claude Code runs one turn">
+  <meta property="og:description" content="An interactive isometric figure of the Claude Code agent loop, running live.">
+  <meta property="og:image" content="/shots/agent-loop-dark.png">
+  <meta name="theme-color" content="#101014">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%237ed49a'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="nav">
+    <a class="home" href="/">Claude Code internals</a>
+    <a href="/loop/">The agent loop</a>
+    <span class="tag">fig 6</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="fig-tag">Fig 6 · agent loop</p>
+      <h1>How Claude Code runs one turn</h1>
+      <p>The carriage is the agent. It starts at the prompt desk, stops at the loading dock where the same complete conversation gets clamped in, carries it to the model cabinet, and reads the stop_reason it brings back. Tools, translation back into a call, printing — the machine keeps laps until the context dial fills and auto-compact cuts the transcript down to a summary.</p>
+    </section>
+    <div id="figure"></div>
+    <section class="prose">
+      <h2>The idea in one line</h2>
+      <p>Every turn is the same loop: send the whole conversation, get a stop_reason back, run whatever it asks for, print the result onto the transcript, and send everything again. Nothing is remembered server-side — the loading dock clamps the full context every single lap, which is why context pressure is the loop's price.</p>
+      <h2>What the machine shows</h2>
+      <ul>
+        <li><b>The loading dock clamps</b> the same three context cards before every call — system prompt, tools, CLAUDE.md and memory travel with each lap; nothing is carried between calls except the printed transcript.</li>
+        <li><b>The model cabinet</b> counts calls on its drum and narrates each stop, while the <b>dial</b> shows the context window filling toward its limit.</li>
+        <li><b>The stop_reason</b> decides a lap: <code>tool_use</code> sends the carriage through the gate to the tool bench, <code>end_turn</code> returns it to the desk for the final answer.</li>
+        <li><b>The permission gate</b> drops its bar for gated tools — Edit, Bash — and waits at a lit handwheel for you to allow; turn the wheel to grant.</li>
+        <li><b>The printer</b> appends every result onto the tape spool, transcribing a growing head of the full conversation; on <b>auto-compact</b> near the limit the panel cuts the spool and a summary splice keeps the needle honest.</li>
+        <li><b>Fast-forward</b> beats compress whole read/edit cycles into one lap so the pressure dial rises visibly toward the limit — and then the transcript shrinks.</li>
+      </ul>
+      <h2>Walk through it</h2>
+      <p><b>Space</b> pauses, <b>arrow keys</b> seek beats, clicking a numbered step row jumps to it, and hovering any part names it in plain English at the readout. When the bar drops at the gate, the <b>handwheel lights up</b> — click it (or wait) to grant permission and watch Edit run. Reduced-motion viewers hold the held-frame: a paused turn at the gate.</p>
+      <h2>Take it with you</h2>
+      <p>This figure is also a single self-contained HTML file: no dependencies, works offline, opens anywhere — dark and paper versions in the two chips below the figure.</p>
+    </section>
+  </main>
+  <script type="module" src="/src/loop-main.tsx"></script>
+</body>
+</html>
